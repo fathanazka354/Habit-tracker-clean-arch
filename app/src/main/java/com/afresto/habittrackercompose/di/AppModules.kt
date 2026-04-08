@@ -7,8 +7,10 @@ import com.afresto.habittrackercompose.data.local.HabitDatabase
 import com.afresto.habittrackercompose.data.repository.HabitRepositoryImpl
 import com.afresto.habittrackercompose.data.retrofit_version.network.datasource.UserLocalDataSource
 import com.afresto.habittrackercompose.data.retrofit_version.network.datasource.UserLocalDataSourceImpl
+import com.afresto.habittrackercompose.data.retrofit_version.network.datasource.UserRepositoryImpl
 import com.afresto.habittrackercompose.data.retrofit_version.network.interceptor.TokenProvider
 import com.afresto.habittrackercompose.domain.repository.HabitRepository
+import com.afresto.habittrackercompose.domain.repository.UserRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -32,7 +34,10 @@ object DatabaseModule {
 @InstallIn(SingletonComponent::class)
 abstract class RepositoryModule {
     @Binds @Singleton
-    abstract fun bindRepository(impl: HabitRepositoryImpl): HabitRepository
+    abstract fun bindHabitRepository(impl: HabitRepositoryImpl): HabitRepository
+
+    @Binds @Singleton
+    abstract fun bindUserRepository(impl: UserRepositoryImpl): UserRepository
 
     @Binds @Singleton
     abstract fun bindUserLocalDataSource(impl: UserLocalDataSourceImpl): UserLocalDataSource
@@ -48,7 +53,7 @@ object AuthModule {
 
         override fun getAccessToken(): String? = accessToken
         override fun getRefreshToken(): String? = refreshToken
-        override fun refreshToken(): String? = accessToken // simple mock
+        override fun refreshToken(): String? = accessToken
         override fun saveTokens(accessToken: String, refreshToken: String) {
             this.accessToken = accessToken
             this.refreshToken = refreshToken

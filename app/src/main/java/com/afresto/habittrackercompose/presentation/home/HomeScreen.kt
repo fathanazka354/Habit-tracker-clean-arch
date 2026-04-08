@@ -30,6 +30,7 @@ fun HomeScreen(
     onHabitClick : (Long) -> Unit,
     onAddClick   : () -> Unit,
     onStatsClick : () -> Unit,
+    onUserClick  : () -> Unit, // Tambahkan ini
     vm: HomeViewModel = hiltViewModel()
 ) {
     val uiState by vm.uiState.collectAsStateWithLifecycle()
@@ -52,6 +53,10 @@ fun HomeScreen(
                     containerColor = MaterialTheme.colorScheme.surface
                 ),
                 actions = {
+                    // Tombol User (Baru)
+                    IconButton(onClick = onUserClick) {
+                        Icon(Icons.Default.Person, "Users")
+                    }
                     IconButton(onClick = onStatsClick) {
                         Icon(Icons.Default.BarChart, "Stats")
                     }
